@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack | Waste Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">♻ EcoTrack</div>
+        <p class="side-label">WORKSPACE</p>
+        <a class="active" href="#dashboard">▦ Dashboard</a>
+        <a href="#collectionForm">＋ Add Collection</a>
+        <a href="#records">☷ Collection Records</a>
+
+        <div class="sidebar-bottom">
+            <div class="eco-icon">🌱</div>
+            <h3>Keep Earth Clean!</h3>
+            <p>Small steps create a greener tomorrow.</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Waste Collection Dashboard</h2>
+                <p>Manage and monitor your waste collection activities.</p>
+            </div>
+            <div class="admin">👤 Admin</div>
+        </header>
+
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <span>WELCOME TO ECOTRACK 🌍</span>
+                    <h1>Make Every Waste Count!</h1>
+                    <p>Track collections and build a cleaner community.</p>
+                </div>
+                <div class="welcome-icon">♻️</div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card purple">
+                    <div class="stat-icon">📦</div>
+                    <p>Total Collections</p>
+                    <h2 id="totalCollections">0</h2>
+                    <small>Recorded collections</small>
+                </div>
+
+                <div class="stat-card green">
+                    <div class="stat-icon">🌿</div>
+                    <p>Total Waste Collected</p>
+                    <h2 id="totalWaste">0 kg</h2>
+                    <small>Combined quantity</small>
+                </div>
+
+                <div class="stat-card orange">
+                    <div class="stat-icon">👥</div>
+                    <p>Citizens</p>
+                    <h2 id="totalCitizens">0</h2>
+                    <small>Unique citizens</small>
+                </div>
+
+                <div class="stat-card blue">
+                    <div class="stat-icon">📍</div>
+                    <p>Areas Covered</p>
+                    <h2 id="totalAreas">0</h2>
+                    <small>Unique areas</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section" id="collectionForm">
+            <div class="section-heading">
+                <div>
+                    <h2 id="formTitle">＋ Add New Collection</h2>
+                    <p>Enter the waste collection details below.</p>
+                </div>
+                <span class="form-tag">NEW RECORD</span>
+            </div>
+
+            <form id="wasteForm">
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label>Citizen Name</label>
+                        <input type="text" id="citizenName" placeholder="Enter citizen name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Area Name</label>
+                        <input type="text" id="areaName" placeholder="Enter area name" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Waste Type</label>
+                        <select id="wasteType" required>
+                            <option value="">Select waste type</option>
+                            <option value="Organic">Organic</option>
+                            <option value="Plastic">Plastic</option>
+                            <option value="Paper">Paper</option>
+                            <option value="Metal">Metal</option>
+                            <option value="Glass">Glass</option>
+                            <option value="E-Waste">E-Waste</option>
+                            <option value="Mixed">Mixed Waste</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Waste Quantity (kg)</label>
+                        <input type="number" id="wasteQuantity" placeholder="Enter quantity" min="0.01" step="any" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Collection Date</label>
+                        <input type="date" id="collectionDate" required>
+                    </div>
+
+                    <div class="field">
+                        <label>Collection Time</label>
+                        <input type="time" id="collectionTime" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="reset" class="reset-btn" id="resetBtn">Clear Form</button>
+                    <button type="submit" class="submit-btn" id="submitBtn">＋ Save Collection</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="records-section" id="records">
+
+            <div class="records-header">
+                <div>
+                    <h2>Collection Records</h2>
+                    <p>View, search, update and manage collection details.</p>
+                </div>
+                <span class="record-count" id="recordCount">0 Records</span>
+            </div>
+
+            <div class="filters">
+                <input type="search" id="searchInput" placeholder="🔍 Search citizen or area...">
+
+                <select id="filterType">
+                    <option value="">All Waste Types</option>
+                    <option value="Organic">Organic</option>
+                    <option value="Plastic">Plastic</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Metal">Metal</option>
+                    <option value="Glass">Glass</option>
+                    <option value="E-Waste">E-Waste</option>
+                    <option value="Mixed">Mixed</option>
+                </select>
+
+                <button class="refresh-btn" onclick="loadCollections()">↻ Refresh</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Citizen</th>
+                            <th>Area</th>
+                            <th>Waste Type</th>
+                            <th>Quantity</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="collectionTable">
+                        <tr>
+                            <td colspan="8" class="empty">Loading records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="message"></div>
+
+        </section>
+
+        <footer>
+            ♻ EcoTrack Waste Management System | Building a Sustainable Future
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
